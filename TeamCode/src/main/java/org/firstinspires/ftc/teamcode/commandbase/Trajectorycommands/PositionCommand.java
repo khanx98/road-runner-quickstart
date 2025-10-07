@@ -81,6 +81,17 @@ public class PositionCommand extends CommandBase {
         this.delay = delay;
         this.v = voltage;
     }
+    public PositionCommand(Drivetrain drivetrain, Localizer localizer, Pose targetPose, double delay, double dead, double voltage) {
+        this.drivetrain = drivetrain;
+        this.localizer = localizer;
+
+            this.targetPose = targetPose;
+
+
+        this.ms = dead;
+        this.delay = delay;
+        this.v = voltage;
+    }
     public PositionCommand(Location Alliance,double hp,double hd,Drivetrain drivetrain, Localizer localizer, Pose targetPose, double delay, double dead, double voltage) {
         this.drivetrain = drivetrain;
         this.localizer = localizer;

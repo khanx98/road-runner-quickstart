@@ -36,6 +36,9 @@ public class Pose extends Point {
         return new Pose(this.x / other.x, this.y / other.y, this.heading / other.heading);
     }
 
+    public Pose scale(double scalar){
+        return new Pose(this.x * scalar, this.y * scalar, this.heading * scalar);
+    }
     public Pose subt(Pose other) {
         return new Pose(x - other.x, y - other.y, heading - other.heading);
     }

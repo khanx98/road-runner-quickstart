@@ -24,7 +24,9 @@ public class SampleSwerveDrive implements Drivetrain {
 
     //TODO LOCALIZER CONSTANT
     public final Localizer localizer;
-    public static double inchPerTick=0;
+    public static double inchPerTick=0.001963;
+
+
 
 
     public static double TRACK_WIDTH = 10.157, WHEEL_BASE = 10.157;

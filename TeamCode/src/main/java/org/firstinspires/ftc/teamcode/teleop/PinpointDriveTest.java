@@ -36,7 +36,7 @@ public class PinpointDriveTest extends CommandOpMode {
     private boolean pHeadingLock = true;
     private double targetHeading;
 
-    SwervePinpoinLocalizer localizer;
+//    SwervePinpoinLocalizer localizer;
 
     private final RobotHardware robot = RobotHardware.getInstance();
 
@@ -176,20 +176,19 @@ public class PinpointDriveTest extends CommandOpMode {
                     drive.heading*headingAmount
             );
         }
+        double[] xy = robot.getXY();
+
 
         robot.loop(drive, drivetrain);
         robot.write(drivetrain);
 
         telemetry.addData("hz ", 1000000000 / (loop - loopTime));
         telemetry.addData("HEADING",Math.toDegrees(robot.getAngle()));
+        telemetry.addData("X", xy[0]);
+        telemetry.addData("Y", xy[1]);
 
-//        telemetry.addData("HEADING",Math.toDegrees(localizer.getHeading()));
-//        telemetry.addData("xpos",robot.parallelPod.getPosition());
-//        telemetry.addData("ypos",robot.perpindicularPod.getPosition());
-//        telemetry.addData("xpos2",localizer.horizontalPosition.getAsDouble());
-//        telemetry.addData("RBE",robot.backRightEncoder.getVoltage());
-//        telemetry.addData("RFE",robot.frontRightEncoder.getVoltage());
-//        telemetry.addData("ypos2",localizer.getPos().y);
+
+
 
         loopTime = loop;
         telemetry.update();

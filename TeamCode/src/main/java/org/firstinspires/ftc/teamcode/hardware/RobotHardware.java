@@ -174,10 +174,10 @@ public class RobotHardware {
 //        liftEncoder.setDirection(Motor.Direction.REVERSE);
 //        intakeEncoder = new MotorEx(hardwareMap, "frontRightMotor").encoder;
 //
-        parallelPod = new MotorEx(hardwareMap, "lfm").encoder;
-//        parallelPod.setDirection(Motor.Direction.REVERSE);
-        perpindicularPod = new MotorEx(hardwareMap, "lbm").encoder;
-        perpindicularPod.setDirection(Motor.Direction.REVERSE);
+//        parallelPod = new MotorEx(hardwareMap, "lfm").encoder;
+////        parallelPod.setDirection(Motor.Direction.REVERSE);
+//        perpindicularPod = new MotorEx(hardwareMap, "lbm").encoder;
+//        perpindicularPod.setDirection(Motor.Direction.REVERSE);
 
 
 //        if (Globals.AUTO) {
@@ -279,9 +279,11 @@ public class RobotHardware {
         try {
 //            intakeEncoder.reset();
 //            liftEncoder.reset();
-            parallelPod.reset();
-            perpindicularPod.reset();
+//            parallelPod.reset();
+//            perpindicularPod.reset();
+//            localizer.setPose(new Pose2d(0,0,0));
         } catch (Exception e) {
+
         }
 //        imuOffset = imu.getAngularOrientation().firstAngle;  //og
 //        imuOffset=imu.getRobotOrientation(AxesReference.INTRINSIC, AxesOrder.XYZ, AngleUnit.RADIANS).firstAngle;
@@ -319,6 +321,13 @@ public class RobotHardware {
             imuThread.start();
         }
     }
+
+    public  double[] getXY() {
+        double x = localizer.getPose().position.x;
+        double y = localizer.getPose().position.y;
+        return new double[] { x, y };
+    }
+
 
     public void stopCameraStream() {
         backCamera.closeCameraDeviceAsync(() -> System.out.println("Stopped Back Camera"));
